@@ -1,0 +1,12 @@
+{
+    "files.encoding": "utf8",
+    "files.associations": {
+        "*.h": "c",
+        "*.ld": "linkerScript"
+    },
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+    "cmake.useCMakePresets": "always",
+    "cmake.configurePreset": "default",
+    "cmake.buildPreset": "default",
+    "terminal.integrated.defaultProfile.windows": "PowerShell"
+}

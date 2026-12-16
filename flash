@@ -1,0 +1,24 @@
+#!/bin/sh
+set -e
+
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ELF="$DIR/build/interface_board.elf"
+CFG="$DIR/cmsis-dap.cfg"
+
+if [ ! -f "$ELF" ]; then
+    echo "[flash] build/interface_board.elf not found." >&2
+    echo "[flash] run: cmake --preset default && cmake --build --preset default" >&2
+    exit 1
+fi
+
+if command -v cygpath >/dev/null 2>&1; then
+    ELF=$(cygpath -m "$ELF")
+    CFG=$(cygpath -m "$CFG")
+fi
+
+OPENOCD=${OPENOCD:-openocd}
+if ! command -v "$OPENOCD" >/dev/null 2>&1 && [ -x /mingw64/bin/openocd.exe ]; then
+    OPENOCD=/mingw64/bin/openocd.exe
+fi
+
+exec "$OPENOCD" -f "$CFG" -c "program $ELF verify reset exit"

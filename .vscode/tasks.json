@@ -1,0 +1,57 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: configure",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--preset", "default"],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: configure release",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--preset", "release"],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: build",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "--preset", "default"],
+            "dependsOn": ["CMake: configure"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "CMake: rebuild",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "--preset", "default", "--clean-first"],
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "CMake: build release",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "--preset", "release"],
+            "dependsOn": ["CMake: configure release"],
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Flash: OpenOCD",
+            "type": "shell",
+            "command": "openocd",
+            "args": [
+                "-f", "${workspaceFolder}/cmsis-dap.cfg",
+                "-c", "program ${workspaceFolder}/build/interface_board.elf verify reset exit"
+            ],
+            "dependsOn": ["CMake: build"],
+            "problemMatcher": []
+        }
+    ]
+}
